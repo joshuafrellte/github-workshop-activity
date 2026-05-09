@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Git Collaboration Workshop</title>
+</head>
+<body>
+
+    <h1>Git &amp; GitHub Collaboration Activity</h1>
+    <p>A pair activity simulating a basic Git collaboration workflow. Decide who is <strong>Person A</strong> and who is <strong>Person B</strong>, then follow the steps below.</p>
+    <p>
+        <b>[Pair]</b> = both do this &nbsp;|&nbsp;
+        <b>[Person A]</b> = only Person A &nbsp;|&nbsp;
+        <b>[Person B]</b> = only Person B
+    </p>
+
+    <hr />
+
+    <h2>[Pair] Step 1 — Clone the activity repository</h2>
+    <pre>git clone &lt;activity_repo_url&gt;</pre>
+
+    <h2>[Pair] Step 2 — Create a new GitHub repository</h2>
+    <p>Go to GitHub and create a new repository. Copy its URL.</p>
+
+    <h2>[Pair] Step 3 — Point your local repo to the new repository</h2>
+    <pre>git remote set-url origin &lt;new_repo_url&gt;</pre>
+
+    <h2>[Person A] Step 4 — Make your changes</h2>
+    <p>Edit the section below however you like — change the text, add new elements, anything goes.</p>
+    <fieldset>
+        <legend>&#9999;&#65039; Person A — edit here</legend>
+        <h3>Our Workshop Page</h3>
+        <p>Hello! We are learning Git and GitHub today.</p>
+    </fieldset>
+
+    <h2>[Person A] Step 5 — Push changes to GitHub</h2>
+    <pre>
+        git add .
+        git commit -m "Person A's changes"
+        git push -u origin main</pre>
+
+    <h2>[Person B] Step 6 — Pull the latest changes</h2>
+    <pre>git pull origin main</pre>
+
+    <h2>[Person B] Step 7 — Make your own changes</h2>
+    <p>Edit the section below. You'll push these to a new branch.</p>
+    <fieldset>
+        <legend>&#9999;&#65039; Person B — edit here</legend>
+        <h3>About Us</h3>
+        <p>We are [your names here], and this is our collaborative Git project!</p>
+    </fieldset>
+
+    <h2>[Person B] Step 8 — Create a new branch</h2>
+    <pre>git switch -c &lt;branch_name&gt;</pre>
+
+    <h2>[Person B] Step 9 — Push changes to the new branch</h2>
+    <pre>
+        git add .
+        git commit -m "Person B's changes"
+        git push -u origin &lt;branch_name&gt;</pre>
+
+    <h2>[Person A] Step 10 — Open a Pull Request on GitHub</h2>
+    <ol>
+        <li>Go to your repository on GitHub.</li>
+        <li>Click the <strong>Pull Requests</strong> tab.</li>
+        <li>Click <strong>New Pull Request</strong>.</li>
+        <li>Set <strong>base</strong> to <code>main</code>, <strong>compare</strong> to Person B's branch.</li>
+        <li>Submit the pull request.</li>
+    </ol>
+
+    <h2>[Person A] Step 11 — Approve and merge the Pull Request</h2>
+    <p>Review the changes on GitHub, then click <strong>Merge Pull Request</strong>.</p>
+
+    <h2>[Person A] Step 12 — Pull the merged code</h2>
+    <pre>git pull origin main</pre>
+
+    <h2>[Pair] Step 13 — Verify</h2>
+    <p>Both devices should now have the same code. Check your commit history:</p>
+    <pre>git log --oneline</pre>
+
+    <hr />
+    <p><em>Present your repository to the facilitator when done.</em></p>
+
+</body>
+</html>
